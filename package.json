@@ -1,0 +1,26 @@
+{
+  "name": "pocketstate-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PocketState monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace pocketstate && npm run build --workspace pocketstate-demo",
+    "dev": "npm run dev --workspace pocketstate-demo",
+    "dev:demo": "npm run dev --workspace pocketstate-demo",
+    "test": "npm run test --workspace pocketstate",
+    "test:watch": "npm run test --workspace pocketstate -- --watch",
+    "typecheck": "npm run typecheck --workspace pocketstate && npm run typecheck --workspace pocketstate-demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "fake-indexeddb": "^6.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

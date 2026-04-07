@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["vite/client"],
+    "paths": {
+      "pocketstate": ["../../packages/pocketstate/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
