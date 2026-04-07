@@ -34,7 +34,7 @@ It gives you one store API for:
 Published package usage:
 
 ```bash
-npm install pocketstate
+npm install pocketstate-workspace
 ```
 
 Repository usage:
@@ -57,21 +57,21 @@ type Task = {
 const tasks = createStore("tasks", {
   initial: {
     items: [] as Task[],
-    filter: "all" as "all" | "open" | "done"
+    filter: "all" as "all" | "open" | "done",
   },
   persist: true,
   syncTabs: true,
   history: {
     enabled: true,
-    limit: 50
-  }
+    limit: 50,
+  },
 });
 
 tasks.action("addTask", (state, text: string) => {
   state.items.push({
     id: crypto.randomUUID(),
     text,
-    done: false
+    done: false,
   });
 });
 
@@ -95,7 +95,7 @@ tasks.redo();
 const preferences = createStore("preferences", {
   initial: {
     theme: "light" as "light" | "dark",
-    density: "comfortable" as "comfortable" | "compact"
+    density: "comfortable" as "comfortable" | "compact",
   },
   persist: {
     enabled: true,
@@ -105,7 +105,7 @@ const preferences = createStore("preferences", {
         const legacy = stored as { theme: "light" | "dark" };
         return {
           theme: legacy.theme,
-          density: "comfortable"
+          density: "comfortable",
         };
       }
 
@@ -113,8 +113,8 @@ const preferences = createStore("preferences", {
         theme: "light" | "dark";
         density: "comfortable" | "compact";
       };
-    }
-  }
+    },
+  },
 });
 
 await preferences.ready();
@@ -125,7 +125,7 @@ await preferences.ready();
 ```ts
 const board = createStore("board", {
   initial: { cards: [] as string[] },
-  syncTabs: true
+  syncTabs: true,
 });
 
 board.subscribe((state, meta) => {
@@ -140,8 +140,8 @@ const editor = createStore("editor", {
   initial: { value: "" },
   history: {
     enabled: true,
-    limit: 100
-  }
+    limit: 100,
+  },
 });
 
 editor.setState((draft) => {
